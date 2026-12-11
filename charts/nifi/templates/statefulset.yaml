@@ -178,7 +178,6 @@ spec:
           prop_replace nifi.web.https.host ${FQDN}
 
           if [[ -r "{{ .Values.auth.SSL.keyPath }}" && -r "{{ .Values.auth.SSL.crtPath }}" ]]; then
-            set -x
             CERT_FILE="{{ .Values.auth.SSL.crtPath }}"
             KEY_FILE="{{ .Values.auth.SSL.keyPath }}"
             KEYSTORE_PATH="{{ .Values.auth.SSL.keystorePath }}"
@@ -209,7 +208,6 @@ spec:
               -alias nifi
 
              rm -f "$PKCS12_FILE"
-            set +x
           fi
 
           if [[ ! -r "{{ .Values.auth.SSL.keystorePath }}" ]]; then

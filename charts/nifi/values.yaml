@@ -59,7 +59,7 @@ sts:
   useHostNetwork: null
   hostPort: null
   pod:
-    annotations:
+    annotations: {}
       #prometheus.io/scrape: "true"
   serviceAccount:
     create: false
@@ -118,7 +118,7 @@ properties:
   isNode: true
   httpsPort: 8443
   httpsPortForwarding: 443
-  webProxyHost: # Set to be the web proxy host domain
+  webProxyHost:  # Set to be the web proxy host domain
   clusterPort: 11443
   loadBalance:
     port: 6342

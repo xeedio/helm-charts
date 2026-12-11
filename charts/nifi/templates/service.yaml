@@ -35,6 +35,20 @@ spec:
   - port: {{ $.Values.properties.siteToSite.port }}
     name: site-to-site
 {{- end }}
+{{- if $.Values.service.processors.enabled }}
+{{- with $.Values.service.processors.ports  }}
+{{- range . }}
+  - port: {{ .port }}
+    name: {{ .name }}
+    {{- if .targetPort }}
+    targetPort: {{ .targetPort }}
+    {{- end }}
+    {{- if eq $.Values.service.type "NodePort" }}
+    nodePort: {{ .nodePort }}
+    {{- end }}
+{{- end }}
+{{- end }}
+{{- end }}
   selector:
     app.kubernetes.io/instance: {{ $.Release.Name }}
     app.kubernetes.io/name: {{ include "apache-nifi.name" $ }}
@@ -114,7 +128,9 @@ spec:
 {{- range . }}
   - port: {{ .port }}
     name: {{ .name }}
+    {{- if .targetPort }}
     targetPort: {{ .targetPort }}
+    {{- end }}
 {{- end }}
 {{- end }}
 {{- end }}
